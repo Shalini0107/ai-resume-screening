@@ -1,0 +1,751 @@
+.dashboard-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.2s ease;
+}
+
+.dashboard-shell.sidebar-collapsed .dashboard-main {
+  margin-left: var(--sidebar-width-collapsed);
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 28px 32px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Overlay backdrop for mobile drawer */
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .dashboard-main {
+    margin-left: 0;
+  }
+  .dashboard-shell.sidebar-collapsed .dashboard-main {
+    margin-left: 0;
+  }
+  .dashboard-content {
+    padding: 20px;
+  }
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 40;
+  }
+}
+.resume-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 24px;
+  margin-top: 20px;
+  max-width: 640px;
+}
+
+.resume-card h2 {
+  margin-bottom: 14px;
+}
+
+.resume-card p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.resume-card p:last-child {
+  margin-bottom: 0;
+}
+
+.resume-card p strong {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  margin-right: 6px;
+}
+
+.resume-card .resume-preview-text {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.upload-page-subtitle {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin: 8px 0 24px;
+}
+
+.resume-upload-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resume-upload-form input[type="file"] {
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.resume-upload-form button[type="submit"] {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  align-self: flex-start;
+  transition: background 0.15s ease;
+}
+
+.resume-upload-form button[type="submit"]:disabled {
+  background: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.resume-upload-form button[type="submit"]:not(:disabled):hover {
+  background: var(--color-primary-dark);
+}
+
+.upload-status {
+  font-size: 14px;
+  margin: 0;
+}
+
+.upload-status--success {
+  color: var(--color-success);
+}
+
+.upload-status--error {
+  color: var(--color-danger);
+}
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.job-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.job-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.job-exp-badge {
+  display: inline-block;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.job-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.job-skill-tag {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.job-card-link {
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  margin-top: auto;
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.job-description {
+  margin-top: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  white-space: pre-wrap;
+}
+.job-required-skills {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.recommended-jobs {
+  margin-top: 32px;
+}
+
+.recommended-jobs h2 {
+  margin-bottom: 4px;
+}
+
+.job-match-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.job-match-score {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.job-missing-skills {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+/* ============ Recruiter Dashboard — job management ============ */
+.recruiter-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.recruiter-dashboard-subtitle {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.job-manage-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.job-manage-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.job-manage-item strong {
+  margin-right: 10px;
+}
+
+.job-manage-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ============ Buttons (shared) ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background: var(--color-bg-subtle);
+  color: var(--color-text);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: var(--color-border);
+}
+
+.btn-icon {
+  padding: 8px;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+}
+
+.btn-icon:not(:disabled):hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-icon-danger:not(:disabled):hover {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* ============ Modal ============ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  margin-bottom: 18px;
+}
+
+/* ============ Job form (create/edit) ============ */
+.job-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.form-group input,
+.form-group textarea {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-error {
+  font-size: 12px;
+  color: var(--color-danger);
+  margin: 0;
+}
+
+.form-error--submit {
+  font-size: 14px;
+}
+
+.job-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ============ Job Ranking (Module 19) ============ */
+.ranking-job-select {
+  max-width: 360px;
+  margin: 16px 0 24px;
+}
+
+.ranking-job-select select {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.ranking-job-select select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.ranking-results {
+  margin-top: 8px;
+}
+
+.ranking-results h3 {
+  margin-bottom: 2px;
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ranking-table th,
+.ranking-table td {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.ranking-table th {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.ranking-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ranking-overall-score {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.ranking-status {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.ranking-status--pending {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.ranking-status--shortlisted {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.ranking-status--rejected {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+/* ============ Match Results (candidate score cards) ============ */
+.match-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.match-results-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.match-results-card h3 {
+  font-size: 15px;
+}
+
+.match-results-score {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ============ Recruiter Overview (Dashboard stats) ============ */
+.overview-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+
+.overview-stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overview-stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.overview-stat-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.overview-section-title {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+/* ============ Post Job (standalone page) ============ */
+.post-job-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  max-width: 560px;
+  margin-top: 16px;
+}
+
+/* ============ Job Apply (candidate JobDetails) ============ */
+.job-apply-section {
+  margin-top: 24px;
+}
+
+.ranking-status--applied {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* ============ Applicant status actions ============ */
+.applicant-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-icon-success {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+}
+
+.btn-icon-success:not(:disabled):hover {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+/* ─── Profile / My Resume / Settings cards ─────────────────── */
+.profile-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+  margin-top: 20px;
+  max-width: 560px;
+}
+
+.profile-card-subheading {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.profile-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: 16px;
+}
+
+.profile-card-row:last-of-type {
+  border-bottom: none;
+}
+
+.profile-card-row--block {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.profile-card-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.profile-card-value {
+  font-size: 14px;
+  color: var(--color-text);
+  text-align: right;
+}
+
+.profile-card-row--block .profile-card-value {
+  text-align: left;
+}
+
+.profile-card input[type="text"],
+.profile-card input[type="password"] {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.profile-card input[type="text"]:focus,
+.profile-card input[type="password"]:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.profile-card button[type="submit"] {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 16px;
+  align-self: flex-start;
+  transition: background 0.15s ease;
+}
+
+.profile-card button[type="submit"]:disabled {
+  background: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.profile-card button[type="submit"]:not(:disabled):hover {
+  background: var(--color-primary-dark);
+}
+
+.profile-card .upload-status {
+  margin-top: 10px;
+}
+
+.resume-preview-text {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  font-size: 14px;
+  margin: 0;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 18px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.secondary-btn:hover {
+  background: var(--color-bg);
+}
+
+.replace-resume-form {
+  margin-top: 16px;
+}
+
+.replace-resume-form .resume-upload-form {
+  max-width: 100%;
+  padding: 16px;
+  box-shadow: none;
+}
