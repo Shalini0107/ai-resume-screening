@@ -53,6 +53,34 @@
   margin-bottom: 24px;
 }
 
+.demo-login-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.demo-login-btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
 .login-form {
   display: flex;
   flex-direction: column;

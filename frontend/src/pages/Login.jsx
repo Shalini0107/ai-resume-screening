@@ -4,6 +4,11 @@ import { Mail, Lock } from "lucide-react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
+const DEMO_ACCOUNTS = {
+  recruiter: { email: "recruiter.seed@example.com", password: "Recruiter123" },
+  candidate: { email: "candidate1.seed@example.com", password: "Candidate123" },
+};
+
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -12,6 +17,12 @@ function Login() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+
+  const fillDemoAccount = (role) => {
+    setError("");
+    setEmail(DEMO_ACCOUNTS[role].email);
+    setPassword(DEMO_ACCOUNTS[role].password);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -46,6 +57,29 @@ function Login() {
 
         <h2 className="login-heading">Welcome back</h2>
         <p className="login-subtitle">Sign in to continue to your dashboard.</p>
+
+        <div className="demo-login-row">
+          <button
+            type="button"
+            className="btn btn-secondary demo-login-btn"
+            onClick={() => fillDemoAccount("recruiter")}
+            disabled={loading}
+          >
+            Login as Recruiter
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary demo-login-btn"
+            onClick={() => fillDemoAccount("candidate")}
+            disabled={loading}
+          >
+            Login as Candidate
+          </button>
+        </div>
+
+        <div className="login-divider">
+          <span>or sign in manually</span>
+        </div>
 
         <form onSubmit={handleSubmit} className="login-form">
           <div className="login-field">
