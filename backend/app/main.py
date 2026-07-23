@@ -25,8 +25,11 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL, "http://localhost:5173"],
-    allow_origin_regex=r"https://.*\.trycloudflare\.com",
+    allow_origins=[
+        settings.FRONTEND_URL,
+        "http://localhost:5173",
+        "https://hh-workstation.taild5e52e.ts.net",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
